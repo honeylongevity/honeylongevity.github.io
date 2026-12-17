@@ -42,7 +42,7 @@ f.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const to=+b.dataset.go
 let text='';
 function build(){const c=sel?D.classes[sel.c]:null;const h=[...f.querySelectorAll('input[name=s]:checked')].map(x=>x.value);
   text=`Merhaba Evra, ders için yer ayırtmak istiyorum.
-Ders: ${c?c.name:'Birebir koçluk'}
+Ders: ${c?c.name:'Birebir koçluk'}${f.querySelector('[data-n=ilk] .sel').textContent.startsWith('Evet')?' (ilk dersim, ücretsiz deneme)':''}
 ${sel?`Tarih: ${DAYS[(sel.d.getDay()+6)%7]}, ${fmt(sel.d)} · ${sel.t} (Londra saati)\nYer: ${sel.place}`:'Gün/saat: birlikte belirleyelim'}
 Ad: ${f.ad.value.trim()}
 İletişim: ${f.ileti.value.trim()}
