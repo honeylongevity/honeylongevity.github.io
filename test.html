@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Güç ve denge testi · Honey Longevity</title>
+<meta name="description" content="30 saniye sandalye testi ve tek ayak denge testi. Sonucunu yaşına göre ortalamayla karşılaştır. Ücretsiz, kayıtsız.">
+<meta name="theme-color" content="#FFFAF0">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><i>H</i>Honey Longevity</a>
+  <nav><a href="./">Araçlar</a><a href="hakkimda.html">Hakkımda</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1 class="page">Güç ve denge testi</h1>
+  <p class="lead">İki kısa test. Sonucunu araştırmalardaki yaş ortalamasıyla karşılaştır.</p>
+
+  <label for="age">Yaş grubun</label>
+  <select id="age">
+    <option value="">Seç…</option>
+    <option value="30">39 ve altı</option>
+    <option value="40">40–49</option>
+    <option value="50">50–59</option>
+    <option value="60">60–69</option>
+    <option value="70">70–79</option>
+    <option value="80">80 ve üstü</option>
+  </select>
+
+  <div class="tabs" role="tablist" style="margin-top:18px">
+    <button class="on" data-p="sts" role="tab">Sandalye testi</button>
+    <button data-p="bal" role="tab">Denge testi</button>
+  </div>
+
+  <!-- ===== Chair stand ===== -->
+  <section class="panel on" id="sts">
+    <ol class="steps">
+      <li>Kolsuz, sağlam bir sandalyeyi duvara daya.</li>
+      <li>Ortasına otur, ayaklar yerde, <b>kolların göğsünde çapraz</b>.</li>
+      <li>“Başla” sesinden sonra 30 saniye boyunca <b>tam ayağa kalk, tam otur</b>. Her kalkışı içinden say.</li>
+    </ol>
+    <div class="timer">
+      <div class="ring"><svg width="210" height="210"><circle cx="105" cy="105" r="92" fill="none" stroke="#F1E9D8" stroke-width="16"/><circle id="stsArc" cx="105" cy="105" r="92" fill="none" stroke="#FFCC1F" stroke-width="16" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="0"/></svg><div class="num"><div><span id="stsNum">30</span><small>saniye</small></div></div></div>
+      <button class="btn" id="stsGo">Başla</button>
+    </div>
+    <div class="result" id="stsIn">
+      <label for="stsCount">30 saniyede kaç kez tam kalktın?</label>
+      <input type="number" id="stsCount" inputmode="numeric" min="0" max="60" placeholder="Örneğin 18">
+      <button class="btn honey" id="stsShow">Sonucumu göster</button>
+    </div>
+    <div class="result" id="stsRes"></div>
+  </section>
+
+  <!-- ===== Single-leg stance ===== -->
+  <section class="panel" id="bal">
+    <ol class="steps">
+      <li>Çıplak ayakla, tutunabileceğin bir duvarın ya da sandalyenin yanında dur.</li>
+      <li><b>Kollarını göğsünde çaprazla</b>, gözlerin açık, karşıda bir noktaya bak.</li>
+      <li>“Başla” sesinde bir ayağını kaldır; kaldırdığın ayak diğer bileğine yakın olsun ama değmesin.</li>
+      <li>Ayağın yere değdiğinde, kollarını açtığında ya da duran ayağın kaydığında <b>ekrana dokun</b>. Süre en fazla 45 saniye. 3 deneme hakkın var, en iyisi sayılır.</li>
+    </ol>
+    <div class="timer">
+      <div class="count"><span id="balNum">0,0</span> sn</div>
+      <div class="note" id="balTry">Deneme 1 / 3</div>
+      <button class="btn" id="balGo">Başla</button>
+      <button class="tap" id="balStop" style="display:none">Dokun: bitti</button>
+    </div>
+    <div class="result" id="balRes"></div>
+  </section>
+
+  <div class="warn"><b>Güvenlik:</b> Baş dönmesi, düşme geçmişi, eklem ya da kalp sorunun varsa testleri yanında biri varken yap veya önce doktoruna danış. Ağrı hissedersen dur.</div>
+
+  <p class="hist" id="hist"></p>
+
+  <div class="src">
+    <b>Kaynaklar</b><br>
+    Sandalye testi ortalamaları (kadın): Tveter AT ve ark., <i>Arch Phys Med Rehabil</i>, 2014;95(7):1366-73. Küçük bir çalışmadır (yaş grubu başına 20–37 kadın).<br>
+    Denge testi ortalamaları (kadın, gözler açık, 3 denemenin en iyisi): Springer BA ve ark., <i>J Geriatr Phys Ther</i>, 2007;30(1):8-15.<br>
+    Sonuçlar bilgilendirme amaçlıdır, tıbbi değerlendirme yerine geçmez.
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <a class="ig" href="https://www.instagram.com/honey.longevity/" rel="noopener">Instagram: @honey.longevity</a>
+  <p>Bilgilerin yalnızca bu cihazda saklanır. Çerez ya da takip kodu kullanılmaz.</p>
+</div></footer>
+
+<script src="assets/site.js"></script>
+<script>
+const STS={30:[24,'22–27'],40:[25,'23–27'],50:[24,'22–26'],60:[21,'18–23'],70:[17,'16–19'],80:[14,'13–16']};
+const BAL={30:45,40:42,50:41,60:30,70:17,80:11};
+const $=id=>document.getElementById(id);
+const ageSel=$('age'); ageSel.value=HL.load('age','');
+ageSel.onchange=()=>HL.save('age',ageSel.value);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+});
+function needAge(){if(!ageSel.value){ageSel.focus();ageSel.scrollIntoView({behavior:'smooth',block:'center'});return true}return false}
+function countdown(el,done){let n=3;el.textContent=n;HL.beep(660);const iv=setInterval(()=>{n--;if(n>0){el.textContent=n;HL.beep(660)}else{clearInterval(iv);HL.beep(1100,250);done()}},1000)}
+function compare(v,avg,unit,max,label,range){
+  const pct=Math.min(100,v/max*100), mk=Math.min(100,avg/max*100);
+  let msg = v>=avg*1.1 ? 'Yaş grubunun ortalamasının üstündesin.' : v>=avg*0.9 ? 'Yaş grubunun ortalaması civarındasın.' : 'Yaş grubunun ortalamasının altındasın. Düzenli çalışmayla bu sonuç gelişebilir.';
+  return `<div class="note">${label}</div><div class="bigv">${String(v).replace('.',',')} <span style="font-size:22px">${unit}</span></div>
+  <div class="bar"><i style="width:${pct}%"></i><b style="left:calc(${mk}% - 1px)"></b></div>
+  <div class="legend"><span>Sen: ${String(v).replace('.',',')}</span><span>▮ Yaş ortalaması: ${avg}${range?' ('+range+')':''}</span></div>
+  <p style="margin:14px 0 0;font-weight:600">${msg}</p>
+  <p class="note" style="margin:8px 0 0">Bir ay düzenli çalıştıktan sonra testi tekrarla ve sonucunu karşılaştır.</p>`;
+}
+function hist(){const h=HL.load('hist',[]);$('hist').innerHTML=h.length?'<b>Önceki sonuçların:</b> '+h.slice(-6).reverse().map(x=>`${x.d}: ${x.t} ${x.v}`).join(' · '):''}
+function addHist(t,v){const h=HL.load('hist',[]);h.push({d:HL.date(),t,v});HL.save('hist',h.slice(-30));hist()}
+hist();
+
+/* chair stand */
+let stsIv=null;
+$('stsGo').onclick=()=>{
+  if(needAge())return;
+  $('stsGo').disabled=true;$('stsRes').classList.remove('on');$('stsIn').classList.remove('on');
+  countdown($('stsNum'),()=>{
+    const t0=performance.now(),arc=$('stsArc');
+    stsIv=setInterval(()=>{const left=Math.max(0,30-(performance.now()-t0)/1000);
+      $('stsNum').textContent=Math.ceil(left);arc.style.strokeDashoffset=578*(1-left/30);
+      if(left<=0){clearInterval(stsIv);HL.beep(1100,500);HL.vib(300);$('stsNum').textContent='Bitti';$('stsGo').disabled=false;$('stsGo').textContent='Tekrar başla';$('stsIn').classList.add('on');$('stsCount').focus()}
+    },100);
+  });
+};
+$('stsShow').onclick=()=>{
+  const v=parseInt($('stsCount').value,10); if(isNaN(v)||v<0){$('stsCount').focus();return}
+  const [avg,range]=STS[ageSel.value];
+  $('stsRes').innerHTML=compare(v,avg,'kalkış',35,'Sandalye testi sonucun',range);$('stsRes').classList.add('on');
+  addHist('Sandalye',v);$('stsRes').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+/* balance */
+let tries=[],balIv=null,b0=0;
+$('balGo').onclick=()=>{
+  if(needAge())return;
+  if(tries.length>=3){tries=[];$('balRes').classList.remove('on')}
+  $('balGo').style.display='none';
+  countdown($('balNum'),()=>{
+    b0=performance.now();$('balStop').style.display='block';
+    balIv=setInterval(()=>{const s=(performance.now()-b0)/1000;$('balNum').textContent=Math.min(45,s).toFixed(1).replace('.',',');if(s>=45)stopBal()},50);
+  });
+};
+function stopBal(){
+  if(!balIv)return;clearInterval(balIv);balIv=null;HL.beep(500,200);HL.vib(80);
+  const s=Math.min(45,(performance.now()-b0)/1000);tries.push(+s.toFixed(1));
+  $('balNum').textContent=s.toFixed(1).replace('.',',');$('balStop').style.display='none';
+  const best=Math.max(...tries);
+  if(tries.length<3){$('balTry').textContent=`Deneme ${tries.length+1} / 3 · En iyi: ${best.toFixed(1).replace('.',',')} sn`;$('balGo').textContent='Sonraki deneme';$('balGo').style.display='block'}
+  else{$('balTry').textContent='3 deneme tamamlandı';$('balGo').textContent='Baştan başla';$('balGo').style.display='block';
+    $('balRes').innerHTML=compare(+best.toFixed(1),BAL[ageSel.value],'sn',45,'Denge testi sonucun (en iyi deneme)');$('balRes').classList.add('on');
+    addHist('Denge',best.toFixed(1).replace('.',',')+' sn');$('balRes').scrollIntoView({behavior:'smooth',block:'center'})}
+}
+$('balStop').onclick=stopBal;
+</script>
+</body>
+</html>

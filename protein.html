@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günlük protein ihtiyacı · Honey Longevity</title>
+<meta name="description" content="Kilona ve yaşına göre günlük protein ihtiyacını hesapla. Örnek yiyeceklerle. Ücretsiz, kayıtsız.">
+<meta name="theme-color" content="#FFFAF0">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><i>H</i>Honey Longevity</a>
+  <nav><a href="./">Araçlar</a><a href="hakkimda.html">Hakkımda</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1 class="page">Günlük protein ihtiyacın</h1>
+  <p class="lead">Kaslarını korumak için günde ne kadar proteine ihtiyacın var? Uluslararası önerilere göre hesapla.</p>
+
+  <label for="kg">Kilon (kg)</label>
+  <input type="number" id="kg" inputmode="decimal" min="30" max="200" placeholder="Örneğin 65">
+
+  <label for="age">Yaşın</label>
+  <select id="age">
+    <option value="">Seç…</option>
+    <option value="u">65 yaş altı</option>
+    <option value="o">65 yaş ve üstü</option>
+  </select>
+
+  <label class="check"><input type="checkbox" id="act"> Haftada en az 2–3 gün egzersiz yapıyorum</label>
+
+  <button class="btn honey" id="go">Hesapla</button>
+
+  <div class="result" id="res"></div>
+
+  <div class="warn"><b>Önemli:</b> Böbrek hastalığın varsa ya da doktorunun önerdiği özel bir beslenme planın varsa, protein miktarını doktorunla belirle.</div>
+
+  <div class="src">
+    <b>Kaynaklar</b><br>
+    Yetişkinler için temel öneri (günde 0,83 g/kg): Avrupa Gıda Güvenliği Otoritesi (EFSA), 2012.<br>
+    65 yaş ve üstü için 1,0–1,2 g/kg, egzersiz yapanlar için 1,2 g/kg ve üstü: PROT-AGE Çalışma Grubu, Bauer J ve ark., <i>J Am Med Dir Assoc</i>, 2013;14(8):542-59.<br>
+    Yiyeceklerdeki protein miktarları yaklaşık değerlerdir: ABD Toplum Yaşamı İdaresi (ACL), “Nutrition Needs for Older Adults: Protein”, 2020; USDA FoodData Central.<br>
+    Bilgilendirme amaçlıdır, tıbbi beslenme önerisi yerine geçmez.
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <a class="ig" href="https://www.instagram.com/honey.longevity/" rel="noopener">Instagram: @honey.longevity</a>
+  <p>Bilgilerin yalnızca bu cihazda saklanır. Çerez ya da takip kodu kullanılmaz.</p>
+</div></footer>
+
+<script src="assets/site.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const st=HL.load('protein',{});if(st.kg)$('kg').value=st.kg;if(st.age)$('age').value=st.age;$('act').checked=!!st.act;
+const FOODS=[['1 büyük yumurta',6],['1 su bardağı süzme yoğurt',24],['85 g pişmiş tavuk',20],['85 g somon',22],['1 su bardağı pişmiş mercimek',17],['⅓ su bardağı badem',10]];
+const f=n=>String(n).replace('.',',');
+$('go').onclick=()=>{
+  const kg=parseFloat(String($('kg').value).replace(',','.')),age=$('age').value,act=$('act').checked;
+  if(!(kg>=30&&kg<=200)){$('kg').focus();return} if(!age){$('age').focus();return}
+  HL.save('protein',{kg,age,act});
+  let lo,hi,why;
+  if(age==='o'){ if(act){lo=1.2;hi=1.2;why='65 yaş üstü ve egzersiz yapanlar için önerilen: günde en az 1,2 g/kg.'} else {lo=1.0;hi=1.2;why='65 yaş üstü için önerilen: günde 1,0–1,2 g/kg.'} }
+  else { lo=0.83;hi=0.83;why='Sağlıklı yetişkinler için temel öneri: günde 0,83 g/kg.'+(act?' Düzenli egzersiz yapanlarda ihtiyaç bunun üstüne çıkabilir; hedefini bir diyetisyenle netleştirebilirsin.':'') }
+  const gL=Math.round(kg*lo),gH=Math.round(kg*hi);
+  const txt=gL===gH?(age==='o'&&act?`en az ${gL}`:`${gL}`):`${gL}–${gH}`;
+  const meal=Math.round(gL/3);
+  $('res').innerHTML=`<div class="note">Günlük protein hedefin</div><div class="bigv">${txt} <span style="font-size:22px">gram</span></div>
+  <p style="margin:12px 0 0">${why}</p>
+  <p style="margin:8px 0 0">Gün içine yay: 3 öğünde öğün başına yaklaşık <b>${meal} gram</b>.</p>
+  <div class="note" style="margin-top:16px;font-weight:600;color:var(--ink)">Yaklaşık ne kadar protein var?</div>
+  <div class="foods">${FOODS.map(([n,g])=>`<div class="food"><span>${n}</span><b>≈ ${g} g</b></div>`).join('')}</div>`;
+  $('res').classList.add('on');$('res').scrollIntoView({behavior:'smooth',block:'start'});
+};
+</script>
+</body>
+</html>
