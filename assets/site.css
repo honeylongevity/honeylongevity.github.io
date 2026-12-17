@@ -332,3 +332,11 @@ img{height:auto}.card .im img{height:100%}
 .free{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid #E7CFE9;border-radius:20px;padding:14px 18px;margin:6px 0 18px;max-width:760px;box-shadow:var(--sh)}
 .free .fi{font-size:30px}.free b{color:var(--plum)}
 @media(max-width:400px){.hdr .cta{font-size:12.5px;padding:9px 10px}}
+/* mobile horizontal scrollers */
+@media(max-width:700px){
+.hs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -22px;padding:6px 22px 18px;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{flex:0 0 80%;max-width:320px;scroll-snap-align:start}
+.hs .card .im{aspect-ratio:4/3.4}
+.hs .rv{opacity:1!important;transform:none!important}
+}

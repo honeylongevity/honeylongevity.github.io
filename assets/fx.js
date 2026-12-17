@@ -72,24 +72,24 @@ if(ci){
   ci.querySelectorAll('.chips').forEach(ch=>ch.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
     ch.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[ch.dataset.k]=b.dataset.v||k;
     setTimeout(()=>{if(s<3)show(s+1);else result()},280)}));
-  const G={guc:['40’tan sonra kaybettiğin asıl şey: güç','yazilar/kirktan-sonra-guc.html','Güç testini yap','araclar/test.html'],
-    denge:['10 saniye tek ayak testi','yazilar/tek-ayak-denge-testi.html','Denge testini yap','araclar/test.html'],
-    kemik:['Sessiz hırsız: kemik erimesi','yazilar/sessiz-hirsiz-kemik-erimesi.html','Protein ihtiyacını hesapla','araclar/protein.html'],
-    beslenme:['Günde ne kadar protein?','yazilar/protein-ne-kadar.html','Protein ihtiyacını hesapla','araclar/protein.html'],
-    uyku:['Uyku öncesi nefes','yazilar/uyku-oncesi-nefes.html','Haftanı takip et','araclar/hareket.html'],
-    basla:['6 temel hareket','yazilar/alti-temel-hareket.html','Haftanı takip et','araclar/hareket.html']};
+  const G={guc:['40’tan sonra kaybettiğiniz asıl şey: güç','yazilar/kirktan-sonra-guc.html','Güç testini yapın','araclar/test.html'],
+    denge:['10 saniye tek ayak testi','yazilar/tek-ayak-denge-testi.html','Denge testini yapın','araclar/test.html'],
+    kemik:['Sessiz hırsız: kemik erimesi','yazilar/sessiz-hirsiz-kemik-erimesi.html','Protein ihtiyacınızı hesaplayın','araclar/protein.html'],
+    beslenme:['Günde ne kadar protein?','yazilar/protein-ne-kadar.html','Protein ihtiyacınızı hesaplayın','araclar/protein.html'],
+    uyku:['Uyku öncesi nefes','yazilar/uyku-oncesi-nefes.html','Haftanızı takip edin','araclar/hareket.html'],
+    basla:['6 temel hareket','yazilar/alti-temel-hareket.html','Haftanızı takip edin','araclar/hareket.html']};
   const result=()=>{
     const m=ans.min||0,pct=Math.min(100,Math.round(m/150*100)),g=G[ans.goal]||G.basla,low=ans.mood<=1;
     const hist=(()=>{try{return JSON.parse(localStorage.getItem('hl_checkin')||'[]')}catch(e){return[]}})();
     hist.push({d:new Date().toISOString().slice(0,10),...ans});try{localStorage.setItem('hl_checkin',JSON.stringify(hist.slice(-60)))}catch(e){}
     const res=document.getElementById('ciRes');res.classList.add('ci-res');
-    res.innerHTML=`<h3>${m>=30?'Harika gidiyorsun!':m>0?'Güzel bir başlangıç.':'Bugün küçük bir adım yeter.'}</h3>
+    res.innerHTML=`<h3>${m>=30?'Harika gidiyorsunuz!':m>0?'Güzel bir başlangıç.':'Bugün küçük bir adım yeter.'}</h3>
       <div class="big">${m} dk</div><div class="meter"><i style="width:0"></i></div>
-      <p>DSÖ haftada en az 150 dakika orta tempolu hareket öneriyor. Bugünkü hareketin bu hedefin <b>%${pct}</b>’i.</p>
+      <p>DSÖ haftada en az 150 dakika orta tempolu hareket öneriyor. Bugünkü hareketiniz bu hedefin <b>%${pct}</b>’i.</p>
       ${low?'<p>Zor bir gün gibi görünüyor. Yatmadan önce birkaç dakikalık sakin bir nefes çalışması iyi gelebilir: <a href="yazilar/uyku-oncesi-nefes.html">nasıl yapılır →</a></p>':''}
-      <p style="margin-bottom:6px"><b>Bu haftaki odağın için:</b></p>
+      <p style="margin-bottom:6px"><b>Bu haftaki odağınız için:</b></p>
       <div class="sug"><a class="btn h" href="${g[1]}">${g[0]}</a><a class="btn o" href="${g[3]}">${g[2]}</a></div>
-      <p style="margin-top:14px;font-size:14px"><a href="#" id="ciAgain">Yeniden başla</a></p>`;
+      <p style="margin-top:14px;font-size:14px"><a href="#" id="ciAgain">Yeniden başlayın</a></p>`;
     show(4);bar.style.width='100%';requestAnimationFrame(()=>setTimeout(()=>res.querySelector('.meter i').style.width=pct+'%',60));
     document.getElementById('ciAgain').onclick=e=>{e.preventDefault();ci.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));show(0)};
   };
@@ -106,9 +106,9 @@ if(mb){
     btn.forEach(x=>{x.disabled=true;if(+x.dataset.a===Q[k].a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
     document.getElementById('mitS').textContent='Puan: '+score;
     e.innerHTML=`<b>${ok?'Doğru!':'Aslında'} ${Q[k].a?'bu bir gerçek.':'bu bir mit.'}</b> ${Q[k].e}<br><a href="${Q[k].u}" target="_blank" rel="noopener">Kaynak: ${Q[k].s}</a>
-      <div class="nx"><button class="btn h" id="mitNx">${k<Q.length-1?'Sonraki':'Sonucu gör'}</button></div>`;
+      <div class="nx"><button class="btn h" id="mitNx">${k<Q.length-1?'Sonraki':'Sonucu görün'}</button></div>`;
     document.getElementById('mitNx').onclick=()=>{k++;if(k<Q.length)load();else{q.textContent=`${Q.length} sorudan ${score} doğru!`;
-      e.innerHTML=`<p>${score>=5?'Bilgin çok sağlam.':'Merak etme, hepsi rehberlerimizde ayrıntılı anlatılıyor.'}</p><div class="nx" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn h" href="konular/">Rehberlere göz at</a><button class="btn o" id="mitRe">Tekrar dene</button></div>`;
+      e.innerHTML=`<p>${score>=5?'Bilginiz çok sağlam.':'Merak etmeyin, hepsi rehberlerimizde ayrıntılı anlatılıyor.'}</p><div class="nx" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn h" href="konular/">Rehberlere göz atın</a><button class="btn o" id="mitRe">Tekrar deneyin</button></div>`;
       btn.forEach(x=>x.disabled=true);document.getElementById('mitRe').onclick=()=>{k=0;score=0;load()}}}});
   load();
 }
