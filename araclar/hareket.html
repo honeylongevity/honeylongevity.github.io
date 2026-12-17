@@ -2,8 +2,8 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haftalık hareket takibi · Honey Longevity</title><meta name="description" content="DSÖ hedefine göre haftalık hareket takibi: tempolu dakikalar, kuvvet ve denge günleri. Ücretsiz, kayıtsız.">
 <meta property="og:title" content="Haftalık hareket takibi · Honey Longevity"><meta property="og:description" content="DSÖ hedefine göre haftalık hareket takibi: tempolu dakikalar, kuvvet ve denge günleri. Ücretsiz, kayıtsız."><meta property="og:site_name" content="Honey Longevity"><meta property="og:locale" content="tr_TR">
-<meta name="theme-color" content="#FFFAF0"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=1797504595"></head>
+<meta name="theme-color" content="#FDF7FA"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=1797505999"></head>
 <body><a class="skip" href="#main">İçeriğe geç</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="../"><i>H</i><span>Honey Longevity<small>GÜÇLÜ · DENGELİ · UZUN ÖMÜR</small></span></a>
@@ -32,7 +32,7 @@ let S=HL.load('week',{});if(S.wk!==wk())S={wk:wk(),d:D.map(()=>({m:0,s:false,b:f
 $('days').innerHTML=D.map((n,i)=>`<div class="day"><b>${n}</b><input type="number" min="0" max="600" inputmode="numeric" data-i="${i}" placeholder="dakika" aria-label="${n} tempolu dakika" value="${S.d[i].m||''}"><label class="k" style="margin:0"><input type="checkbox" data-s="${i}" ${S.d[i].s?'checked':''}> Kuvvet</label><label class="k b65" style="margin:0"><input type="checkbox" data-b="${i}" ${S.d[i].b?'checked':''}> Denge</label></div>`).join('');
 function draw(){const o=$('over65').checked;HL.save('o65',o);document.querySelectorAll('.b65').forEach(e=>e.style.visibility=o?'visible':'hidden');
 const m=S.d.reduce((a,x)=>a+(+x.m||0),0),s=S.d.filter(x=>x.s).length,b=S.d.filter(x=>x.b).length;
-const row=(l,v,t,u)=>`<div class="row"><span>${l}</span><b>${v} / ${t} ${u}</b><div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${v>=t?'#0F766E':'#FFCC1F'}"></i></div></div>`;
+const row=(l,v,t,u)=>`<div class="row"><span>${l}</span><b>${v} / ${t} ${u}</b><div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${v>=t?'#7A4FA3':'#E39AB3'}"></i></div></div>`;
 let done=m>=150&&s>=2&&(!o||b>=3);
 $('res').innerHTML=`<div class="note">Bu hafta</div><div class="prog">${row('Tempolu hareket',m,150,'dk')}${row('Kuvvet günü',s,2,'gün')}${o?row('Denge günü',b,3,'gün'):''}</div><p style="margin:14px 0 0;font-weight:600">${done?'Harika! Bu haftanın hedefine ulaştın. 🎉':'Biraz hareket hiç yoktan iyidir. Kalan günlerde küçük adımlarla tamamla.'}</p>`}
 document.getElementById('days').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!==undefined)S.d[t.dataset.i].m=Math.max(0,parseInt(t.value||0,10));if(t.dataset.s!==undefined)S.d[t.dataset.s].s=t.checked;if(t.dataset.b!==undefined)S.d[t.dataset.b].b=t.checked;HL.save('week',S);draw()});
@@ -49,6 +49,6 @@ $('over65').onchange=draw;draw();
 <div class="disc"><span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tıbbi tavsiye, teşhis ya da tedavi yerine geçmez. Acil durumda 112’yi ara.</span><span>© 2026 Honey Longevity</span></div>
 </div></footer>
 <button class="totop" aria-label="Yukarı çık">↑</button>
-<script src="../assets/fx.js?v=1797504595" defer></script>
+<script src="../assets/fx.js?v=1797505999" defer></script>
 <script>document.querySelector('.burger').onclick=function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))}</script>
 </body></html>

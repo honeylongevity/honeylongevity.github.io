@@ -2,8 +2,8 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bel/boy oranı · Honey Longevity</title><meta name="description" content="Bel/boy oranını hesapla. Sadece bir mezura yeter. Ücretsiz, kayıtsız.">
 <meta property="og:title" content="Bel/boy oranı · Honey Longevity"><meta property="og:description" content="Bel/boy oranını hesapla. Sadece bir mezura yeter. Ücretsiz, kayıtsız."><meta property="og:site_name" content="Honey Longevity"><meta property="og:locale" content="tr_TR">
-<meta name="theme-color" content="#FFFAF0"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=1797504595"></head>
+<meta name="theme-color" content="#FDF7FA"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=1797505999"></head>
 <body><a class="skip" href="#main">İçeriğe geç</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="../"><i>H</i><span>Honey Longevity<small>GÜÇLÜ · DENGELİ · UZUN ÖMÜR</small></span></a>
@@ -28,7 +28,7 @@ const $=id=>document.getElementById(id);const f1=n=>String(n).replace('.',',');
 const st=HL.load('bel',{});if(st.w)$('w').value=st.w;if(st.h)$('h').value=st.h;
 $('go').onclick=()=>{const w=parseFloat(String($('w').value).replace(',','.')),h=parseFloat(String($('h').value).replace(',','.'));if(!(w>30&&w<250)){$('w').focus();return}if(!(h>100&&h<230)){$('h').focus();return}
 HL.save('bel',{w,h});const r=w/h,lim=Math.round(h/2);const pct=Math.min(100,r/0.8*100);
-let msg,col;if(r<0.5){msg='Belin boyunun yarısından az. Bu, önerilen sağlıklı aralıkta.';col='#0F766E'}else if(r<0.6){msg='Belin boyunun yarısından fazla. Bu, artmış sağlık riskiyle ilişkilendirilir; düzenli hareket ve beslenme belini küçültmeye yardım eder.';col='#C2410C'}else{msg='Oran 0,6 ve üstü. Bu, yüksek sağlık riskiyle ilişkilendirilir; doktorunla konuşman iyi olur.';col='#BE123C'}
+let msg,col;if(r<0.5){msg='Belin boyunun yarısından az. Bu, önerilen sağlıklı aralıkta.';col='#7A4FA3'}else if(r<0.6){msg='Belin boyunun yarısından fazla. Bu, artmış sağlık riskiyle ilişkilendirilir; düzenli hareket ve beslenme belini küçültmeye yardım eder.';col='#C2410C'}else{msg='Oran 0,6 ve üstü. Bu, yüksek sağlık riskiyle ilişkilendirilir; doktorunla konuşman iyi olur.';col='#BE123C'}
 $('res').innerHTML=`<div class="note">Bel/boy oranın</div><div class="bigv" style="color:${col}">${f1(r.toFixed(2))}</div><div class="bar"><i style="width:${pct}%;background:${col}"></i><b style="left:calc(${0.5/0.8*100}% - 1px)"></b></div><div class="legend"><span>Sen: ${f1(r.toFixed(2))}</span><span>▮ Hedef: 0,5’in altı</span></div><p style="margin:14px 0 0;font-weight:600">${msg}</p><p class="note" style="margin:8px 0 0">${f1(h)} cm boy için hedef: bel <b>${lim} cm’den az</b>.</p>`;
 $('res').classList.add('on')};
 </script></main>
@@ -43,6 +43,6 @@ $('res').classList.add('on')};
 <div class="disc"><span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tıbbi tavsiye, teşhis ya da tedavi yerine geçmez. Acil durumda 112’yi ara.</span><span>© 2026 Honey Longevity</span></div>
 </div></footer>
 <button class="totop" aria-label="Yukarı çık">↑</button>
-<script src="../assets/fx.js?v=1797504595" defer></script>
+<script src="../assets/fx.js?v=1797505999" defer></script>
 <script>document.querySelector('.burger').onclick=function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))}</script>
 </body></html>

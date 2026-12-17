@@ -43,4 +43,73 @@ document.querySelectorAll('.slider').forEach(sl=>{
   document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());
   go(0);play();
 });
+
+/* card deck */
+document.querySelectorAll('.deck').forEach(dc=>{
+  const cards=[...dc.querySelectorAll('.dk')],n=cards.length,dots=dc.querySelector('.dots');let i=0,timer=null,x0=null;
+  dots.innerHTML=cards.map((_,k)=>`<button aria-label="${k+1}. kart"></button>`).join('');const db=[...dots.children];
+  const lay=prev=>{cards.forEach((c,k)=>{const p=(k-i+n)%n;c.dataset.p=p<3?p:'';const v=c.querySelector('video');if(v){if(p===0&&!RM){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});
+    if(prev!==undefined&&prev!==i)cards[prev].dataset.p='out',setTimeout(()=>{const p=(prev-i+n)%n;cards[prev].dataset.p=p<3?p:''},650);
+    db.forEach((b,k)=>b.classList.toggle('on',k===i))};
+  const go=k=>{const prev=i;i=(k+n)%n;lay(prev)};
+  const play=()=>{if(RM)return;clearInterval(timer);timer=setInterval(()=>go(i+1),4600)};
+  db.forEach((b,k)=>b.onclick=()=>{go(k);play()});
+  cards.forEach(c=>c.addEventListener('click',e=>{if(c.dataset.p!=='0'){e.preventDefault();go(cards.indexOf(c));play()}}));
+  dc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  dc.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}x0=null});
+  dc.addEventListener('mouseenter',()=>clearInterval(timer));dc.addEventListener('mouseleave',play);
+  document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());
+  lay();play();
+});
+
+/* daily check-in */
+const ci=document.getElementById('ci');
+if(ci){
+  const steps=[...ci.querySelectorAll('.ci-step')],bar=ci.querySelector('.ci-bar i'),ans={};let s=0;
+  const show=k=>{steps[s].classList.remove('on');s=k;steps[s].classList.add('on');bar.style.width=(s/4*100)+'%'};
+  const r=document.getElementById('ciMin'),o=document.getElementById('ciMinO');r.oninput=()=>o.textContent=r.value+' dk';
+  ci.querySelector('.ci-next').onclick=()=>{ans.min=+r.value;show(1)};
+  ci.querySelectorAll('.chips').forEach(ch=>ch.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
+    ch.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[ch.dataset.k]=b.dataset.v||k;
+    setTimeout(()=>{if(s<3)show(s+1);else result()},280)}));
+  const G={guc:['40’tan sonra kaybettiğin asıl şey: güç','yazilar/kirktan-sonra-guc.html','Güç testini yap','araclar/test.html'],
+    denge:['10 saniye tek ayak testi','yazilar/tek-ayak-denge-testi.html','Denge testini yap','araclar/test.html'],
+    kemik:['Sessiz hırsız: kemik erimesi','yazilar/sessiz-hirsiz-kemik-erimesi.html','Protein ihtiyacını hesapla','araclar/protein.html'],
+    beslenme:['Günde ne kadar protein?','yazilar/protein-ne-kadar.html','Protein ihtiyacını hesapla','araclar/protein.html'],
+    uyku:['Uyku öncesi nefes','yazilar/uyku-oncesi-nefes.html','Haftanı takip et','araclar/hareket.html'],
+    basla:['6 temel hareket','yazilar/alti-temel-hareket.html','Haftanı takip et','araclar/hareket.html']};
+  const result=()=>{
+    const m=ans.min||0,pct=Math.min(100,Math.round(m/150*100)),g=G[ans.goal]||G.basla,low=ans.mood<=1;
+    const hist=(()=>{try{return JSON.parse(localStorage.getItem('hl_checkin')||'[]')}catch(e){return[]}})();
+    hist.push({d:new Date().toISOString().slice(0,10),...ans});try{localStorage.setItem('hl_checkin',JSON.stringify(hist.slice(-60)))}catch(e){}
+    const res=document.getElementById('ciRes');res.classList.add('ci-res');
+    res.innerHTML=`<h3>${m>=30?'Harika gidiyorsun!':m>0?'Güzel bir başlangıç.':'Bugün küçük bir adım yeter.'}</h3>
+      <div class="big">${m} dk</div><div class="meter"><i style="width:0"></i></div>
+      <p>DSÖ haftada en az 150 dakika orta tempolu hareket öneriyor. Bugünkü hareketin bu hedefin <b>%${pct}</b>’i.</p>
+      ${low?'<p>Zor bir gün gibi görünüyor. Yatmadan önce birkaç dakikalık sakin bir nefes çalışması iyi gelebilir: <a href="yazilar/uyku-oncesi-nefes.html">nasıl yapılır →</a></p>':''}
+      <p style="margin-bottom:6px"><b>Bu haftaki odağın için:</b></p>
+      <div class="sug"><a class="btn h" href="${g[1]}">${g[0]}</a><a class="btn o" href="${g[3]}">${g[2]}</a></div>
+      <p style="margin-top:14px;font-size:14px"><a href="#" id="ciAgain">Yeniden başla</a></p>`;
+    show(4);bar.style.width='100%';requestAnimationFrame(()=>setTimeout(()=>res.querySelector('.meter i').style.width=pct+'%',60));
+    document.getElementById('ciAgain').onclick=e=>{e.preventDefault();ci.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));show(0)};
+  };
+}
+
+/* myth or fact */
+const mb=document.getElementById('mitBox');
+if(mb){
+  const Q=JSON.parse(document.getElementById('mitData').textContent);let k=0,score=0;
+  const q=document.getElementById('mitQ'),e=document.getElementById('mitE'),btn=[...mb.querySelectorAll('.mit-b button')];
+  const load=()=>{q.textContent=Q[k].q;e.innerHTML='';btn.forEach(b=>{b.disabled=false;b.className='btn o'});
+    document.getElementById('mitN').textContent=(k+1)+' / '+Q.length;document.getElementById('mitS').textContent='Puan: '+score};
+  btn.forEach(b=>b.onclick=()=>{const a=+b.dataset.a,ok=a===Q[k].a;if(ok)score++;
+    btn.forEach(x=>{x.disabled=true;if(+x.dataset.a===Q[k].a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    document.getElementById('mitS').textContent='Puan: '+score;
+    e.innerHTML=`<b>${ok?'Doğru!':'Aslında'} ${Q[k].a?'bu bir gerçek.':'bu bir mit.'}</b> ${Q[k].e}<br><a href="${Q[k].u}" target="_blank" rel="noopener">Kaynak: ${Q[k].s}</a>
+      <div class="nx"><button class="btn h" id="mitNx">${k<Q.length-1?'Sonraki':'Sonucu gör'}</button></div>`;
+    document.getElementById('mitNx').onclick=()=>{k++;if(k<Q.length)load();else{q.textContent=`${Q.length} sorudan ${score} doğru!`;
+      e.innerHTML=`<p>${score>=5?'Bilgin çok sağlam.':'Merak etme, hepsi rehberlerimizde ayrıntılı anlatılıyor.'}</p><div class="nx" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn h" href="konular/">Rehberlere göz at</a><button class="btn o" id="mitRe">Tekrar dene</button></div>`;
+      btn.forEach(x=>x.disabled=true);document.getElementById('mitRe').onclick=()=>{k=0;score=0;load()}}}});
+  load();
+}
 })();
