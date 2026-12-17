@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haftalık hareket takibi · Honey Longevity</title><meta name="description" content="DSÖ hedefine göre haftalık hareket takibi: tempolu dakikalar, kuvvet ve denge günleri. Ücretsiz, kayıtsız.">
+<meta property="og:title" content="Haftalık hareket takibi · Honey Longevity"><meta property="og:description" content="DSÖ hedefine göre haftalık hareket takibi: tempolu dakikalar, kuvvet ve denge günleri. Ücretsiz, kayıtsız."><meta property="og:site_name" content="Honey Longevity"><meta property="og:locale" content="tr_TR">
+<meta name="theme-color" content="#FFFAF0"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body><a class="skip" href="#main">İçeriğe geç</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="../"><i>H</i><span>Honey Longevity<small>GÜÇLÜ · DENGELİ · UZUN ÖMÜR</small></span></a>
+<button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Ana menü"><a href="../konular/">Konular</a><a href="../araclar/" aria-current=page>Araçlar</a><a href="../dersler.html">Dersler</a><a href="../hakkimda.html">Hakkımda</a><a href="../iletisim.html">İletişim</a></nav>
+<a class="btn h cta" href="../araclar/test.html">Ücretsiz test</a>
+</div></header>
+<main id="main"><div class="phead"><div class="wrap"><div class="crumbs"><a href="../">Ana sayfa</a> / <a href="../araclar/">Araçlar</a> / Haftalık hareket takibi</div><h1>Haftalık hareket takibi</h1><p>Dünya Sağlık Örgütü’nün haftalık hedefine ne kadar yaklaştın? Her gün işaretle, ilerlemeni gör.</p></div></div>
+<section style="padding-top:30px"><div class="wrap tl">
+<div class="toolwrap"><p style="margin-top:0">Bu haftanın her günü için <b>tempolu dakikalarını</b> (konuşabilirsin ama şarkı söyleyemezsin) ve <b>kuvvet</b> ya da <b>denge</b> çalışıp çalışmadığını işaretle. Hafta her pazartesi sıfırlanır.</p>
+<div class="days" id="days"></div>
+<div class="result on" id="res" style="margin-top:16px"></div>
+<label class="check"><input type="checkbox" id="over65"> 65 yaş ve üstüyüm (denge hedefini göster)</label>
+<div class="src"><b>Kaynak</b><br>Dünya Sağlık Örgütü – Fiziksel Aktivite ve Hareketsiz Davranış Rehberi, 2020: yetişkinler için haftada 150–300 dakika orta tempolu hareket ve en az 2 gün kas güçlendirme; 65 yaş üstü için ayrıca haftada en az 3 gün denge ve kuvvet içeren çok bileşenli aktivite. 1 dakika yüksek tempo ≈ 2 dakika orta tempo sayılır.</div></div>
+<aside class="side"><div class="panel" style="margin-top:0"><h3 style="font-size:18px;margin-bottom:6px">Diğer araçlar</h3><a class="rel" href="../araclar/test.html">⏱️ Güç ve denge testi →</a><a class="rel" href="../araclar/protein.html">🥚 Protein hesaplayıcı →</a><a class="rel" href="../araclar/bel-boy.html">📏 Bel/boy oranı →</a></div>
+<div class="panel"><b>🔒 Gizlilik</b><p style="margin:6px 0 0;font-size:15px;color:var(--mut)">İsim ya da kayıt istemiyoruz. Girdiğin bilgiler sadece bu cihazda saklanır, hiçbir yere gönderilmez.</p></div></aside>
+</div></section><script>
+const HL={load(k,d){try{const v=localStorage.getItem('hl_'+k);return v?JSON.parse(v):d}catch(e){return d}},save(k,v){try{localStorage.setItem('hl_'+k,JSON.stringify(v))}catch(e){}},
+beep(f=880,ms=90){try{const a=HL.ac||(HL.ac=new(window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+ms/1000)}catch(e){}},
+vib(ms=30){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}},date(){return new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}};
+const $=id=>document.getElementById(id);const f1=n=>String(n).replace('.',',');
+</script><script>
+const D=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+function wk(){const d=new Date();const day=(d.getDay()+6)%7;const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-day);return m.toISOString().slice(0,10)}
+let S=HL.load('week',{});if(S.wk!==wk())S={wk:wk(),d:D.map(()=>({m:0,s:false,b:false}))};$('over65').checked=HL.load('o65',false);
+$('days').innerHTML=D.map((n,i)=>`<div class="day"><b>${n}</b><input type="number" min="0" max="600" inputmode="numeric" data-i="${i}" placeholder="dakika" aria-label="${n} tempolu dakika" value="${S.d[i].m||''}"><label class="k" style="margin:0"><input type="checkbox" data-s="${i}" ${S.d[i].s?'checked':''}> Kuvvet</label><label class="k b65" style="margin:0"><input type="checkbox" data-b="${i}" ${S.d[i].b?'checked':''}> Denge</label></div>`).join('');
+function draw(){const o=$('over65').checked;HL.save('o65',o);document.querySelectorAll('.b65').forEach(e=>e.style.visibility=o?'visible':'hidden');
+const m=S.d.reduce((a,x)=>a+(+x.m||0),0),s=S.d.filter(x=>x.s).length,b=S.d.filter(x=>x.b).length;
+const row=(l,v,t,u)=>`<div class="row"><span>${l}</span><b>${v} / ${t} ${u}</b><div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${v>=t?'#0F766E':'#FFCC1F'}"></i></div></div>`;
+let done=m>=150&&s>=2&&(!o||b>=3);
+$('res').innerHTML=`<div class="note">Bu hafta</div><div class="prog">${row('Tempolu hareket',m,150,'dk')}${row('Kuvvet günü',s,2,'gün')}${o?row('Denge günü',b,3,'gün'):''}</div><p style="margin:14px 0 0;font-weight:600">${done?'Harika! Bu haftanın hedefine ulaştın. 🎉':'Biraz hareket hiç yoktan iyidir. Kalan günlerde küçük adımlarla tamamla.'}</p>`}
+document.getElementById('days').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!==undefined)S.d[t.dataset.i].m=Math.max(0,parseInt(t.value||0,10));if(t.dataset.s!==undefined)S.d[t.dataset.s].s=t.checked;if(t.dataset.b!==undefined)S.d[t.dataset.b].b=t.checked;HL.save('week',S);draw()});
+$('over65').onchange=draw;draw();
+</script></main>
+<footer class="ftr"><div class="wrap"><div class="cols">
+<div><a class="logo" href="../"><i>H</i><span>Honey Longevity<small>GÜÇLÜ · DENGELİ · UZUN ÖMÜR</small></span></a>
+<p style="margin-top:14px;max-width:330px;font-size:15px">40 yaş üstü kadınlar için kaynaklı egzersiz ve sağlık bilgileri. Paylaştığımız her bilginin kaynağı belli.</p>
+<a href="https://www.instagram.com/honey.longevity/" rel="noopener" target="_blank" style="font-weight:600;color:#fff">Instagram: @honey.longevity</a></div>
+<div><h4>Konular</h4><a href="../konular/guc-ve-kas.html">Güç ve Kas</a><a href="../konular/denge-ve-hareket.html">Denge ve Hareket</a><a href="../konular/dolasim.html">Dolaşım ve Kalp</a><a href="../konular/kemik-sagligi.html">Kemik Sağlığı</a><a href="../konular/beslenme.html">Beslenme</a><a href="../konular/uyku-ve-zihin.html">Uyku ve Zihin</a></div>
+<div><h4>Araçlar</h4><a href="../araclar/test.html">Güç ve denge testi</a><a href="../araclar/protein.html">Protein hesaplayıcı</a><a href="../araclar/bel-boy.html">Bel/boy oranı</a><a href="../araclar/hareket.html">Haftalık hareket takibi</a></div>
+<div><h4>Honey Longevity</h4><a href="../hakkimda.html">Hakkımda</a><a href="../dersler.html">Dersler</a><a href="../iletisim.html">İletişim</a><a href="../yasal.html">Sağlık uyarısı ve gizlilik</a></div>
+</div>
+<div class="disc"><span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tıbbi tavsiye, teşhis ya da tedavi yerine geçmez. Acil durumda 112’yi ara.</span><span>© 2026 Honey Longevity</span></div>
+</div></footer>
+<script>document.querySelector('.burger').onclick=function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))}</script>
+</body></html>

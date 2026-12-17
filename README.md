@@ -1,3 +1,3 @@
-# Honey Longevity – ücretsiz sağlık araçları
+# Honey Longevity
 
-@honey.longevity Instagram hesabının yardımcı sitesi. Statik HTML, GitHub Pages üzerinde çalışır. Kullanıcı verisi yalnızca tarayıcıda (localStorage) saklanır; sunucuya hiçbir bilgi gönderilmez.
+@honey.longevity Instagram hesabının Türkçe sitesi. `python3 src/build.py` ile üretilir. Kullanıcı verisi yalnızca tarayıcıda (localStorage) saklanır.

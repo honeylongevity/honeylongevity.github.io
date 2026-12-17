@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bel/boy oranı · Honey Longevity</title><meta name="description" content="Bel/boy oranını hesapla. Sadece bir mezura yeter. Ücretsiz, kayıtsız.">
+<meta property="og:title" content="Bel/boy oranı · Honey Longevity"><meta property="og:description" content="Bel/boy oranını hesapla. Sadece bir mezura yeter. Ücretsiz, kayıtsız."><meta property="og:site_name" content="Honey Longevity"><meta property="og:locale" content="tr_TR">
+<meta name="theme-color" content="#FFFAF0"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body><a class="skip" href="#main">İçeriğe geç</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="../"><i>H</i><span>Honey Longevity<small>GÜÇLÜ · DENGELİ · UZUN ÖMÜR</small></span></a>
+<button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Ana menü"><a href="../konular/">Konular</a><a href="../araclar/" aria-current=page>Araçlar</a><a href="../dersler.html">Dersler</a><a href="../hakkimda.html">Hakkımda</a><a href="../iletisim.html">İletişim</a></nav>
+<a class="btn h cta" href="../araclar/test.html">Ücretsiz test</a>
+</div></header>
+<main id="main"><div class="phead"><div class="wrap"><div class="crumbs"><a href="../">Ana sayfa</a> / <a href="../araclar/">Araçlar</a> / Bel/boy oranı</div><h1>Bel/boy oranı</h1><p>Tartıdan daha anlamlı bir gösterge: belin boyunun yarısından az mı?</p></div></div>
+<section style="padding-top:30px"><div class="wrap tl">
+<div class="toolwrap"><div class="row2"><div><label for="w">Bel çevren (cm)</label><input type="number" id="w" inputmode="decimal" placeholder="Örneğin 80"></div><div><label for="h">Boyun (cm)</label><input type="number" id="h" inputmode="decimal" placeholder="Örneğin 164"></div></div>
+<button class="btn h full" id="go">Hesapla</button><div class="result" id="res"></div>
+<div class="panel" style="margin-top:18px;box-shadow:none"><b>Nasıl ölçülür?</b><p style="margin:6px 0 0;font-size:15.5px">Alt kaburganın altı ile kalça kemiğinin üstünü bul. Mezurayı bu iki noktanın tam ortasından (genellikle göbeğin biraz üstü) belinin etrafına sar. Nefesini normal şekilde verdikten sonra ölç.</p></div>
+<div class="src"><b>Kaynak</b><br>NICE NG246 – Fazla kilo ve obezite yönetimi: belin boyunun yarısından az olması önerilir. Bu oran 18 yaş üstü yetişkinler içindir; hamilelik ve bazı durumlarda geçerli değildir.</div></div>
+<aside class="side"><div class="panel" style="margin-top:0"><h3 style="font-size:18px;margin-bottom:6px">Diğer araçlar</h3><a class="rel" href="../araclar/test.html">⏱️ Güç ve denge testi →</a><a class="rel" href="../araclar/protein.html">🥚 Protein hesaplayıcı →</a><a class="rel" href="../araclar/hareket.html">📅 Haftalık hareket takibi →</a></div>
+<div class="panel"><b>🔒 Gizlilik</b><p style="margin:6px 0 0;font-size:15px;color:var(--mut)">İsim ya da kayıt istemiyoruz. Girdiğin bilgiler sadece bu cihazda saklanır, hiçbir yere gönderilmez.</p></div></aside>
+</div></section><script>
+const HL={load(k,d){try{const v=localStorage.getItem('hl_'+k);return v?JSON.parse(v):d}catch(e){return d}},save(k,v){try{localStorage.setItem('hl_'+k,JSON.stringify(v))}catch(e){}},
+beep(f=880,ms=90){try{const a=HL.ac||(HL.ac=new(window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+ms/1000)}catch(e){}},
+vib(ms=30){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}},date(){return new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}};
+const $=id=>document.getElementById(id);const f1=n=>String(n).replace('.',',');
+</script><script>
+const st=HL.load('bel',{});if(st.w)$('w').value=st.w;if(st.h)$('h').value=st.h;
+$('go').onclick=()=>{const w=parseFloat(String($('w').value).replace(',','.')),h=parseFloat(String($('h').value).replace(',','.'));if(!(w>30&&w<250)){$('w').focus();return}if(!(h>100&&h<230)){$('h').focus();return}
+HL.save('bel',{w,h});const r=w/h,lim=Math.round(h/2);const pct=Math.min(100,r/0.8*100);
+let msg,col;if(r<0.5){msg='Belin boyunun yarısından az. Bu, önerilen sağlıklı aralıkta.';col='#0F766E'}else if(r<0.6){msg='Belin boyunun yarısından fazla. Bu, artmış sağlık riskiyle ilişkilendirilir; düzenli hareket ve beslenme belini küçültmeye yardım eder.';col='#C2410C'}else{msg='Oran 0,6 ve üstü. Bu, yüksek sağlık riskiyle ilişkilendirilir; doktorunla konuşman iyi olur.';col='#BE123C'}
+$('res').innerHTML=`<div class="note">Bel/boy oranın</div><div class="bigv" style="color:${col}">${f1(r.toFixed(2))}</div><div class="bar"><i style="width:${pct}%;background:${col}"></i><b style="left:calc(${0.5/0.8*100}% - 1px)"></b></div><div class="legend"><span>Sen: ${f1(r.toFixed(2))}</span><span>▮ Hedef: 0,5’in altı</span></div><p style="margin:14px 0 0;font-weight:600">${msg}</p><p class="note" style="margin:8px 0 0">${f1(h)} cm boy için hedef: bel <b>${lim} cm’den az</b>.</p>`;
+$('res').classList.add('on')};
+</script></main>
+<footer class="ftr"><div class="wrap"><div class="cols">
+<div><a class="logo" href="../"><i>H</i><span>Honey Longevity<small>GÜÇLÜ · DENGELİ · UZUN ÖMÜR</small></span></a>
+<p style="margin-top:14px;max-width:330px;font-size:15px">40 yaş üstü kadınlar için kaynaklı egzersiz ve sağlık bilgileri. Paylaştığımız her bilginin kaynağı belli.</p>
+<a href="https://www.instagram.com/honey.longevity/" rel="noopener" target="_blank" style="font-weight:600;color:#fff">Instagram: @honey.longevity</a></div>
+<div><h4>Konular</h4><a href="../konular/guc-ve-kas.html">Güç ve Kas</a><a href="../konular/denge-ve-hareket.html">Denge ve Hareket</a><a href="../konular/dolasim.html">Dolaşım ve Kalp</a><a href="../konular/kemik-sagligi.html">Kemik Sağlığı</a><a href="../konular/beslenme.html">Beslenme</a><a href="../konular/uyku-ve-zihin.html">Uyku ve Zihin</a></div>
+<div><h4>Araçlar</h4><a href="../araclar/test.html">Güç ve denge testi</a><a href="../araclar/protein.html">Protein hesaplayıcı</a><a href="../araclar/bel-boy.html">Bel/boy oranı</a><a href="../araclar/hareket.html">Haftalık hareket takibi</a></div>
+<div><h4>Honey Longevity</h4><a href="../hakkimda.html">Hakkımda</a><a href="../dersler.html">Dersler</a><a href="../iletisim.html">İletişim</a><a href="../yasal.html">Sağlık uyarısı ve gizlilik</a></div>
+</div>
+<div class="disc"><span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tıbbi tavsiye, teşhis ya da tedavi yerine geçmez. Acil durumda 112’yi ara.</span><span>© 2026 Honey Longevity</span></div>
+</div></footer>
+<script>document.querySelector('.burger').onclick=function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))}</script>
+</body></html>
