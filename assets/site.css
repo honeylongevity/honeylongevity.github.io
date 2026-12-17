@@ -313,3 +313,7 @@ img{height:auto}.card .im img{height:100%}
 .msg{white-space:pre-wrap;font:400 14.5px/1.5 Rubik;background:#F8F0F7;border-radius:14px;padding:14px;margin:0 0 14px}
 .send{display:flex;gap:10px;flex-wrap:wrap}.send .btn{flex:1}
 [hidden]{display:none!important}
+.mine{background:linear-gradient(135deg,#F6EEFC,#FDF0F4);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}.mine h3{font-size:19px;margin-bottom:4px}
+.mi{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px}.mi .ic{font-size:24px}.mi .mt{flex:1}.mi .mt b{display:block}.mi .mt span{font-size:14px;color:var(--mut)}
+.cl .pr:first-letter{}
+@media(max-width:560px){.mi{flex-wrap:wrap}.mi .btn{width:100%}}

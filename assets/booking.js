@@ -49,9 +49,24 @@ Ad: ${f.ad.value.trim()}
 Yaş grubu: ${f.yas.value}
 Aktiflik: ${f.querySelector('[data-n=aktif] .sel').textContent}
 Sağlık notu: ${h.length?h.join(', '):'Yok'}`;
-  document.getElementById('msg').textContent=text;
-  const wa=document.getElementById('sendWa');if(D.wa){wa.hidden=false;wa.href=`https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`}}
+  document.getElementById('msg').textContent=text;}
 document.getElementById('sendIg').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
   document.getElementById('cpNote').innerHTML=ok?'✅ Mesaj kopyalandı. Açılan sohbette mesaj kutusuna yapıştır ve gönder.':'Mesajı yukarıdan seçip kopyala, sonra açılan sohbete yapıştır.';
-  window.open(D.dm,'_blank','noopener')};
+  window.open(D.dm,'_blank','noopener');
+  const c=sel?D.classes[sel.c]:{name:'Birebir koçluk',ic:'🤝'};const L=load();
+  const id=sel?sel.c+'|'+sel.d.toISOString():'birebir|'+Date.now();
+  if(!L.some(x=>x.id===id))L.push({id,name:c.name,ic:c.ic,when:sel?`${DAYS[(sel.d.getDay()+6)%7]}, ${fmt(sel.d)} · ${sel.t}`:'Gün/saat birlikte belirlenecek',place:sel?sel.place:'',ts:sel?sel.d.getTime():0,ad:f.ad.value.trim()});
+  save(L);mine()};
+function load(){try{return JSON.parse(localStorage.getItem('hl_bookings')||'[]')}catch(e){return[]}}
+function save(L){try{localStorage.setItem('hl_bookings',JSON.stringify(L))}catch(e){}}
+function mine(){const now=Date.now();const L=load().filter(x=>!x.ts||x.ts>now-36e5*3);save(L);const box=document.getElementById('mine');box.hidden=!L.length;
+  document.getElementById('mineList').innerHTML=L.map((x,k)=>`<div class="mi"><span class="ic">${x.ic}</span><div class="mt"><b>${x.name}</b><span>${x.when}${x.place?' · '+x.place:''}</span></div><button class="btn o sm" data-c="${k}">İptal et</button></div>`).join('');
+  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const x=load()[+b.dataset.c];
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Eminim, iptal et';b.classList.add('h');return}
+    const t=`Merhaba Evra, rezervasyonumu iptal etmek istiyorum.\nDers: ${x.name}\nTarih: ${x.when}\nAd: ${x.ad||''}`;
+    try{await navigator.clipboard.writeText(t)}catch(e){}
+    const L2=load();L2.splice(+b.dataset.c,1);save(L2);mine();
+    const n=document.createElement('p');n.className='mut';n.style.marginTop='10px';n.innerHTML='✅ İptal mesajın kopyalandı. Açılan sohbette yapıştırıp Evra’ya gönder.';box.appendChild(n);box.hidden=false;
+    window.open(D.dm,'_blank','noopener')})}
+mine();
 })();
